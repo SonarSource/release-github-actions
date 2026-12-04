@@ -105,7 +105,7 @@ Outputs: `new-version` (Jira version name), `sqaa-pull-request-url`.
   rather than being silently dropped.
 - **Default release visibility**: after the GitHub release is created, a short announcement
   containing the project, released version, and GitHub release-notes link is sent to the
-  Code  Quality PM/EM leads Slack channel unless the caller sets
+  Code  Quality releases Slack channel unless the caller sets
   `code-quality-leads-slack-notification: false` or the run uses the Jira sandbox (dry run).
   The destination is fixed in the orchestrator; the existing caller-provided full-summary
   `slack-channel` notification remains independent.
