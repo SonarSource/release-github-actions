@@ -83,7 +83,7 @@ This workflow composes several actions from this repository:
 | `require-rule-metadata-update` | When `true`, runs the rule metadata update check before the release and fails it if metadata changes are detected and need to be merged first | No       | `false`      |
 | `rule-metadata-pr-labels`    | Labels applied to the rule metadata pull request when `require-rule-metadata-update` is `true`, e.g. `skip-qa,skip-pvf`                          | No       | -            |
 | `slack-channel`              | Slack channel to notify when locking/unlocking the branch                                                       | No       | -            |
-| `code-quality-leads-slack-notification` | When `false`, suppresses the release announcement sent to `#team-code-quality-pm-em-lead`. The announcement is also suppressed during Jira-sandbox dry runs. | No       | `true`       |
+| `code-quality-leads-slack-notification` | When `false`, suppresses the release announcement sent to `#squad-cq-releases`. The announcement is also suppressed during Jira-sandbox dry runs. | No       | `true`       |
 | `release-artifacts-public`   | Newline-separated Repox paths from public repositories to attach to the GitHub release                          | No       | -            |
 | `release-artifacts-private`  | Newline-separated Repox paths from private repositories to attach to the GitHub release                         | No       | -            |
 
@@ -179,7 +179,7 @@ jobs:
 - When `sqs-ticket-edition` is set, [automatic Fix versions](../create-integration-ticket/README.md#automatic-fix-versions) uses `release-automation-secret-name` for tag lookup.
 - Summaries:
   - Each job includes a "Summary" step that writes to `$GITHUB_STEP_SUMMARY` only when `verbose: true`.
-  - For non-sandbox releases, a short release announcement containing the project, released version, and GitHub release-notes link is sent to `#team-code-quality-pm-em-lead` after the GitHub release is created. Set `code-quality-leads-slack-notification: false` to opt out. The announcement is skipped when `use-jira-sandbox: true` (the default dry-run mode).
+  - For non-sandbox releases, a short release announcement containing the project, released version, and GitHub release-notes link is sent to `#squad-cq-releases` after the GitHub release is created. Set `code-quality-leads-slack-notification: false` to opt out. The announcement is skipped when `use-jira-sandbox: true` (the default dry-run mode).
 - Permissions and environments are scoped per job to minimize required privileges.
 
 ## Release lock gate
