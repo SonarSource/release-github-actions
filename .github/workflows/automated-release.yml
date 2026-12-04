@@ -1155,7 +1155,7 @@ jobs:
         if: ${{ always() && inputs.use-jira-sandbox == false && inputs.code-quality-leads-slack-notification && needs.publish-github-release.result == 'success' && needs.publish-github-release.outputs.github-release-url != '' }}
         uses: SonarSource/release-github-actions/slack-message@master
         with:
-          channel: "C0ANR83KA2W"  #team-code-quality-pm-em-lead
+          channel: "C0CPKSVUP09"  #squad-cq-releases
           message-markdown: >-
             :tada: **${{ inputs.project-name }}** ${{ needs.prepare-release.outputs.release-version }} has been **released** —
             [Release notes](${{ needs.publish-github-release.outputs.github-release-url }})
