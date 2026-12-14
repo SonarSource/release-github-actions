@@ -18,17 +18,16 @@ it has none:
   (see [fragile version parsing](/risks/fragile-version-parsing.md)).
 - [get-jira-version](/actions/get-jira-version.md),
   [publish-github-release](/actions/publish-github-release.md),
-  [check-releasability-status](/actions/check-releasability-status.md),
-  [update-analyzer](/actions/update-analyzer.md) (121 lines) — inline shell, no unit test.
-  `test-update-analyzer.yml` "tests" *expect the action to fail* on missing vault access — a
-  linter with extra steps, not a behavior test.
+  [check-releasability-status](/actions/check-releasability-status.md) — inline shell, no unit test.
+
+[Update Analyzer](/actions/update-analyzer.md) now tests its version update script separately
+from the composite action's Vault and checkout steps.
 
 # Recommendation
 
 Enforce the rule the repo already half-follows: inline shell longer than ~10 lines must be
 extracted to a `.sh` with a `test_*.sh` (bats or plain assert). Prioritize
-[get-release-version](/actions/get-release-version.md) and
-[update-analyzer](/actions/update-analyzer.md).
+[get-release-version](/actions/get-release-version.md).
 
 # Citations
 

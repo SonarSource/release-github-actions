@@ -31,9 +31,9 @@ This action depends on:
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|----------|
 | `release-version`   | The new version to set for the analyzer (e.g., `1.12.0.12345`).                                                                                                                                                                                                       | `true`   |          |
 | `ticket-key`        | The Jira ticket number. Must start with `SONAR-`.                                                                                                                                                                                                                     | `true`   |          |
-| `plugin-name`       | The language key of the plugin to update. It will always be used as a part of the PR title and commit message. It can be used to match the artifact in the build script (i.e. it should be the `X` in `sonar-X-plugin`), unless `plugin-artifacts` input is provided. | `true`   |          |
+| `plugin-name`       | The language key used in the PR title and commit message. When `plugin-artifacts` is omitted, the action updates artifacts whose name starts with this key after `sonar-`. | `true`   |          |
 | `secret-name`       | Name of the secret for GitHub token to fetch from the vault that has permissions to create pull requests in the target Github repository.                                                                                                                             | `true`   |          |
-| `plugin-artifacts`  | Comma-separated list of plugin artifact names (any `X` in `sonar-X-plugin`) that will be used instead of `plugin-name` when provided.                                                                                                                                 | `false`  |          |
+| `plugin-artifacts`  | Comma-separated list of exact artifact name stems (the `X` in `sonar-X-plugin` or `sonar-X-plugin-zip`). When set, this list controls which artifacts are updated. | `false`  |          |
 | `base-branch`       | The base branch for the pull request.                                                                                                                                                                                                                                 | `false`  | `master` |
 | `draft`             | A boolean value (`true`/`false`) to control if the pull request is created as a draft. When `true`, the commit message is prefixed with `[DO NOT MERGE]` instead of the ticket key.                                                                                   | `false`  | `false`  |
 | `reviewers`         | A comma-separated list of GitHub usernames to request a review from (e.g., `user1,user2`).                                                                                                                                                                            | `false`  |          |
@@ -106,7 +106,7 @@ The action uses a composite action that:
 - Uses the SonarSource Vault action wrapper to securely retrieve GitHub tokens
 - Validates the ticket prefix
 - Uses sparse checkout for efficient repository cloning (only the build.gradle file)
-- Updates analyzer versions using sed pattern matching for `sonar-X-plugin` artifacts
+- Updates the version in `sonar-X-plugin` and `sonar-X-plugin-zip` coordinates while preserving the artifact name
 - Creates pull requests with standardized naming conventions and commit messages
 - Supports both single plugin updates and multiple plugin artifacts in one PR
 
@@ -116,6 +116,7 @@ The action will fail with a non-zero exit code if:
 - The ticket format is invalid (doesn't start with `SONAR-`)
 - The Vault token retrieval fails
 - The target repository checkout fails
+- A requested plugin does not match a coordinate in `build.gradle`. The file is left intact.
 - The build.gradle file modification fails
 - The pull request creation fails
 
