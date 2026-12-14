@@ -88,7 +88,7 @@ runs:
 
     - name: Create Pull Request
       id: create_pr
-      uses: SonarSource/release-github-actions/create-pull-request@master
+      uses: SonarSource/release-github-actions/create-pull-request@31788a69dcca413350c1cd2af5b27c9fb0060882
       with:
         token: ${{ fromJSON(steps.secrets.outputs.vault).GITHUB_TOKEN }}
         author: ${{ github.actor }} <${{ github.actor }}@users.noreply.github.com>

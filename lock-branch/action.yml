@@ -91,7 +91,7 @@ runs:
 
     - name: Send Slack Notification
       if: ${{ inputs.slack-channel != '' }}
-      uses: SonarSource/release-github-actions/notify-slack@master
+      uses: SonarSource/release-github-actions/notify-slack@31788a69dcca413350c1cd2af5b27c9fb0060882
       with:
         project-name: ${{ github.repository }}
         slack-channel: ${{ inputs.slack-channel }}

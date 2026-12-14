@@ -10,7 +10,7 @@ outputs:
 runs:
     using: "composite"
     steps:
-      - uses: SonarSource/release-github-actions/get-release-version@master
+      - uses: SonarSource/release-github-actions/get-release-version@31788a69dcca413350c1cd2af5b27c9fb0060882
         if: ${{ !env.RELEASE_VERSION }}
       - name: Get jira version from release version
         id: get_version
