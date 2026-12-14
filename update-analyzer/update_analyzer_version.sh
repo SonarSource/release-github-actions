@@ -9,7 +9,7 @@ if [[ -n "${PLUGIN_ARTIFACTS:-}" ]]; then
   IFS=',' read -ra plugins <<< "$PLUGIN_ARTIFACTS"
 else
   plugins=("${PLUGIN_NAME:?PLUGIN_NAME is required when PLUGIN_ARTIFACTS is empty}")
-  artifact_suffix='[[:alnum:]_.-]*'
+  artifact_suffix='(-[[:alnum:]_.-]+)?'
 fi
 
 updates=()

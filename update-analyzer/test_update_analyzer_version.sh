@@ -58,4 +58,16 @@ fi
 [[ "$output" == *"No plugin artifacts were specified."* ]]
 [[ $(cat "$gradle_file") == "$original_contents" ]]
 
+cat > "$gradle_file" <<'EOF'
+dependency 'org.sonarsource.java:sonar-java-plugin:9.0.0.60184'
+dependency 'org.sonarsource.java:sonar-java-symbolic-execution-plugin:8.24.0.2319'
+dependency 'org.sonarsource.javascript:sonar-javascript-plugin-zip:14.7.0.46738'
+EOF
+run_update java ''
+diff -u "$gradle_file" - <<'EOF'
+dependency 'org.sonarsource.java:sonar-java-plugin:14.8.0.47000'
+dependency 'org.sonarsource.java:sonar-java-symbolic-execution-plugin:14.8.0.47000'
+dependency 'org.sonarsource.javascript:sonar-javascript-plugin-zip:14.7.0.46738'
+EOF
+
 echo 'Update Analyzer tests passed.'
