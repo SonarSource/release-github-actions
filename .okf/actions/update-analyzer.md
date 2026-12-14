@@ -14,8 +14,9 @@ opens a PR through [create-pull-request](/actions/create-pull-request.md). Corre
 `sqs-integration` fan-out of [automated-release](/workflows/automated-release.md). Logic that
 previously called into `sonarcloud-core` was removed (see `d09b37a`).
 
-Inline shell (~121 lines) with no unit test — see
-[risk: bash actions with real logic are untested](/risks/untested-inline-shell.md).
+The shell updater changes versions for both JAR and ZIP coordinates. It checks that every
+requested artifact exists before writing `build.gradle`. The shell tests run in
+`test-update-analyzer.yml` without using Vault.
 
 # Schema
 
