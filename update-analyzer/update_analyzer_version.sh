@@ -12,21 +12,22 @@ else
   artifact_suffix='[[:alnum:]_.-]*'
 fi
 
-if [[ ${#plugins[@]} -eq 0 ]]; then
-  echo '::error::No plugin artifacts were specified.'
-  exit 1
-fi
-
 updates=()
 for plugin in "${plugins[@]}"; do
   plugin=$(printf '%s\n' "$plugin" | xargs)
+  [[ -n "$plugin" ]] || continue
   artifact_name=${plugin//./[.]}
   coordinate="(:sonar-${artifact_name}${artifact_suffix}-plugin(-zip)?:)[0-9][0-9.]*"
-  if [[ -z "$plugin" ]] || ! grep -Eq -- "$coordinate" "$BUILD_GRADLE_FILE"; then
+  if ! grep -Eq -- "$coordinate" "$BUILD_GRADLE_FILE"; then
     echo "::error::No plugin coordinate found for '$plugin' in $BUILD_GRADLE_FILE."
     exit 1
   fi
   updates+=(-e "s/$coordinate/\1$RELEASE_VERSION/g")
 done
+
+if [[ ${#updates[@]} -eq 0 ]]; then
+  echo '::error::No plugin artifacts were specified.'
+  exit 1
+fi
 
 sed -E -i "${updates[@]}" -- "$BUILD_GRADLE_FILE"

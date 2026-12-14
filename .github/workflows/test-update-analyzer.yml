@@ -17,7 +17,7 @@ on:
 jobs:
   unit-tests:
     name: Test Analyzer Version Updates
-    runs-on: ubuntu-latest
+    runs-on: sonar-xs
 
     steps:
       - name: Checkout code

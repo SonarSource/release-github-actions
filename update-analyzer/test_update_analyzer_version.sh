@@ -27,7 +27,7 @@ dependency 'com.sonarsource.security:sonar-security-java-frontend-plugin:12.14.0
 EOF
 
 write_fixture
-run_update test 'security, javascript'
+run_update test ' security,, javascript, '
 diff -u "$gradle_file" - <<'EOF'
 dependency 'org.sonarsource.javascript:sonar-javascript-plugin-zip:14.8.0.47000'
 dependency 'com.sonarsource.security:sonar-security-plugin:14.8.0.47000'
@@ -49,6 +49,13 @@ if output=$(run_update test 'security,missing' 2>&1); then
   exit 1
 fi
 [[ "$output" == *"No plugin coordinate found for 'missing'"* ]]
+[[ $(cat "$gradle_file") == "$original_contents" ]]
+
+if output=$(run_update test ' , , ' 2>&1); then
+  echo 'Expected the update to fail when every explicit entry is blank.' >&2
+  exit 1
+fi
+[[ "$output" == *"No plugin artifacts were specified."* ]]
 [[ $(cat "$gradle_file") == "$original_contents" ]]
 
 echo 'Update Analyzer tests passed.'
